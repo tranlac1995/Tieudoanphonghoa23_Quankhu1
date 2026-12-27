@@ -14,7 +14,17 @@
 <link rel="manifest" href="./manifest.json">
 
 <title>Phòng Hồ Chí Minh - Tiểu đoàn Phòng hóa 23</title>
- <style>
+
+<script>
+if (
+    sessionStorage.getItem("daDangNhap") !== "true" ||
+    !sessionStorage.getItem("tenDangNhap")
+) {
+    window.location.replace("./quantri.html");
+}
+</script>
+
+<style>
 :root {
   --navy:#073b78;
   --blue:#0755a5;
@@ -139,7 +149,7 @@ button {
   justify-content:center;
   text-align:center;
   color:#a50f19;
-  background:#0875b6 url("banner-phong-hcm.jpg") center center/cover no-repeat
+  background:#0875b6 url("banner-phong-hcm.png") center center/cover no-repeat
 }
 .hero:before {
   content:"";
@@ -929,8 +939,198 @@ button {
     background: #eaf2ff;
     transform: translateY(-2px);
 }
+/* KHẮC PHỤC FONT CHỮ TIẾNG VIỆT */
+body, button, input, select, textarea {
+    font-family: Arial, Helvetica, sans-serif !important;
+}
 
-</style>
+.brand-name,
+.brand-small,
+.panel-title,
+.panel-title span,
+.stat-label,
+.stat-number,
+.nav-item,
+.more,
+.lib-item strong,
+.quick,
+.month-name,
+.feature-news h3,
+.news-item h4 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    line-height: 1.4 !important;
+}
+
+/* TIÊU ĐỀ PHÒNG HỒ CHÍ MINH */
+.brand-name {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #ffd34f !important;
+}
+
+/* TIÊU ĐỀ CÁC Ô CHỨC NĂNG */
+.panel-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+/* HIỂN THỊ TRÊN ĐIỆN THOẠI */
+@media (max-width: 700px) {
+    .brand-name {
+        font-size: 17px !important;
+    }
+
+    .panel-title {
+        font-size: 14px !important;
+    }
+}
+/* ẨN NÚT ĐĂNG XUẤT */
+.sidebar button[onclick*="Chức năng đăng xuất"] {
+    display: none !important;
+}
+/* ẨN BIỂU TƯỢNG FACEBOOK VÀ MŨI TÊN */
+.facebook-link .fb-icon,
+.facebook-link .nav-arrow {
+    display: none !important;
+}
+
+/* TIÊU ĐỀ FACEBOOK MÀU ĐỎ PHÁT SÁNG */
+.sidebar .facebook-link {
+    color: #ff4545 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 13px 5px !important;
+    text-shadow:
+        0 0 5px #ff4545,
+        0 0 12px #ff3030;
+    background: transparent !important;
+    transition: 0.3s;
+}
+
+.sidebar .facebook-link:hover {
+    color: #ff7777 !important;
+    background: rgba(255, 50, 50, 0.12) !important;
+    text-shadow:
+        0 0 8px #ff4545,
+        0 0 18px #ff3030;
+}/* THIẾT KẾ NÚT LIÊN KẾT NỔI BẬT */
+.sidebar .facebook-link {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        180deg,
+        #ed4545 0%,
+        #b91b29 48%,
+        #750c1b 100%
+    ) !important;
+
+    color: #fff0a6 !important;
+    border: 1.5px solid #eac66c !important;
+    border-radius: 12px !important;
+
+    font-family: Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+
+    min-height: 48px;
+    padding: 12px 4px !important;
+    margin: 5px 1px !important;
+
+    text-align: center !important;
+    justify-content: center !important;
+    text-shadow: 0 1px 3px #680000 !important;
+
+    box-shadow:
+        0 4px 8px #001b4266,
+        0 0 8px #ffc94b55,
+        inset 0 1px 2px #ffffff55 !important;
+
+    transition: all .3s ease;
+}
+
+/* HIỆU ỨNG ÁNH SÁNG LƯỚT QUA */
+.sidebar .facebook-link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.3),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: facebookShine 4s infinite;
+    pointer-events: none;
+}
+
+@keyframes facebookShine {
+    0% { left: -100%; }
+    45%, 100% { left: 150%; }
+}
+
+/* HIỆU ỨNG KHI DI CHUỘT */
+.sidebar .facebook-link:hover {
+    background: linear-gradient(
+        180deg, #ff5959, #a40016
+    ) !important;
+
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px #ffc94b99 !important;
+}
+
+/* BỎ BIỂU TƯỢNG VÀ MŨI TÊN */
+.facebook-link .fb-icon,
+.facebook-link .nav-arrow {
+    display: none !important;
+}
+
+/* GIAO DIỆN ĐIỆN THOẠI */
+@media (max-width: 700px) {
+    .sidebar .facebook-link {
+        font-size: 11px !important;
+        min-height: 44px;
+        padding: 8px 3px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar .facebook-link::before {
+        animation: none;
+    }
+}/* HIỂN THỊ TOÀN BỘ BANNER TRÊN ĐIỆN THOẠI */
+@media (max-width: 700px) {
+    .hero {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 1280 / 166 !important;
+
+        background-size: contain !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .hero::before,
+    .hero::after {
+        display: none !important;
+    }
+}</style>
  </head>
  <body>
  <!-- NHẠC NỀN -->
@@ -999,7 +1199,31 @@ button {
     <a class="nav-item" href="truyenthannoibo.html"><span class="nav-icon">📻</span>Truyền thanh nội bộ<span class="nav-arrow">›</span></a>
     <a class="nav-item" href="thongke.html"><span class="nav-icon">▥</span>Thống kê - Báo cáo<span class="nav-arrow">›</span></a>
     <a class="nav-item" href="quantri.html"><span class="nav-icon">⚙</span>Quản trị hệ thống<span class="nav-arrow">›</span></a>
-    <div class="side-sep">
+    <!-- LIÊN KẾT CÁC NHÓM FACEBOOK -->
+
+<a class="nav-item facebook-link"
+   href="https://www.facebook.com/share/g/1AAfDC6cFU/"
+   target="_blank" rel="noopener noreferrer">
+    <span class="fb-icon">f</span>
+    SUỐI NGUỒN - VIỆT BẮC
+    <span class="nav-arrow">›</span>
+</a>
+
+<a class="nav-item facebook-link"
+   href="https://www.facebook.com/share/g/1FgSiVmkX9/"
+   target="_blank" rel="noopener noreferrer">
+    <span class="fb-icon">f</span>
+    Việt Bắc - Chiến khu
+    <span class="nav-arrow">›</span>
+</a>
+
+<a class="nav-item facebook-link"
+   href="https://www.facebook.com/share/g/19pZUKbVDn/"
+   target="_blank" rel="noopener noreferrer">
+    <span class="fb-icon">f</span>
+    Lính Hoá
+    <span class="nav-arrow">›</span>
+</a><div class="side-sep">
     </div>
     <button class="nav-item" onclick="alert('Vui lòng liên hệ cán bộ quản trị hệ thống để được hỗ trợ.')">
      <span class="nav-icon">
@@ -1038,9 +1262,9 @@ button {
        ▦
       </div>
       <div>
-       <div class="stat-label">
-        Hoạt động năm 2026
-       </div>
+      <div class="stat-label" id="plansYearLabel">
+    Hoạt động năm
+</div>
        <div class="stat-number" id="plansCount">
   Đang tải...
 </div>      <div class="stat-sub">
@@ -1461,7 +1685,12 @@ window.homeDocumentsCallback = function(data) {
     }
 };
 
-// ĐẾM KẾ HOẠCH NĂM 2026
+// ĐẾM KẾ HOẠCH THEO NĂM HIỆN TẠI
+const currentYear = new Date().getFullYear();
+
+document.getElementById("plansYearLabel").textContent =
+    "Hoạt động năm " + currentYear;
+
 window.homePlansCallback = function(data) {
     const el = document.getElementById("plansCount");
 
@@ -1472,9 +1701,9 @@ window.homePlansCallback = function(data) {
                 plan.startDate || plan.date || ""
             ).trim();
 
-            if (/^2026-/.test(date)) return true;
+            if (date.startsWith(currentYear + "-")) return true;
 
-            if (/^\d{1,2}\/\d{1,2}\/2026$/.test(date)) return true;
+            if (date.endsWith("/" + currentYear)) return true;
 
             return false;
         }).length;

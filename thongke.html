@@ -583,12 +583,14 @@ function initYearFilter() {
 
     select.innerHTML = "";
 
-    for (let year = currentYear; year >= currentYear - 5; year--) {
+    for (let year = 2021; year <= currentYear + 10; year++) {
         const option = document.createElement("option");
         option.value = year;
         option.textContent = year;
         select.appendChild(option);
     }
+
+    select.value = currentYear;
 }
 
 

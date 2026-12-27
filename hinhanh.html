@@ -242,7 +242,17 @@ button:disabled {
         padding: 13px;
     }
 }
-</style>
+.media-preview {
+    height: 220px !important;
+    background: #edf3fa !important;
+}
+
+.media-preview img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    cursor: pointer;
+}</style>
 </head>
 
 <body>
@@ -416,8 +426,12 @@ function renderMedia(items) {
 
     list.innerHTML = items.slice().reverse().map(function(item) {
         const name = escapeHTML(item.fileName);
-        const url = escapeHTML(item.url);
-        const type = String(item.fileType || "");
+       const url = escapeHTML(item.url);
+
+const imageUrl = item.fileId
+    ? "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(item.fileId) + "&sz=w1200"
+    : url;       const type = String(item.fileType || "");
         const isImage = type.startsWith("image/");
         const isVideo = type.startsWith("video/");
 
@@ -426,8 +440,7 @@ function renderMedia(items) {
         if (isImage) {
             preview =
                 '<div class="media-preview">' +
-                '<img src="' + url + '" alt="' + name + '" loading="lazy">' +
-                '</div>';
+                '<img src="' + imageUrl + '" alt="' + name + '" loading="lazy">' +               '</div>';
         } else if (isVideo) {
             preview =
                 '<div class="media-preview">' +
