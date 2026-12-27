@@ -1130,6 +1130,24 @@ body, button, input, select, textarea {
     .hero::after {
         display: none !important;
     }
+}/* KHẮC PHỤC BANNER TRÊN ĐIỆN THOẠI */
+@media (max-width: 700px) {
+    .hero {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 6.8 / 1 !important;
+
+        background-size: 100% auto !important;
+        background-position: center 55% !important;
+        background-repeat: no-repeat !important;
+        overflow: hidden !important;
+    }
+
+    .hero::before,
+    .hero::after {
+        display: none !important;
+    }
 }</style>
  </head>
  <body>
